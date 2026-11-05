@@ -16,81 +16,148 @@ let currentScene = "prologe";
 const scenes = {
   // See "prologe" for the first example
   prologue: {
-    title: "The Prologue",
+    title: "Prologue",
     image: "Sad face of grandma ",
     text: "It’s Grandpa’s 80th birthday. The lights go out during dinner. When they come back on, his 100-year-old gold watch is gone. Three people were close enough to take it. You have until midnight to find out who.Marta, the cook. Been with the family 20 years. In and out of the kitchen all night.Sam, the gardener. Dropped off flowers for the party. Standing near the dessert table when the lights went out. Dave, the cousin. Showed up late. Sat closest to Grandpa. Short on money lately.",  
     // you can choose how many choices to include
     // each choice can have text, an action, and/or nextScene
     choices: [
       {
-        text: "Chase after the dog (-10 HP)",
+        text: "Look in the desk drawer (-10 HP, you're nervous about snooping)",
         action: function () {
           updateHealth(-10);
+          pickUpItem("brass key");
         },
-        nextScene: "entrance"
+        nextScene: "study"
       },
       {
-        text: "Ask about the neighbor",
-        nextScene: "hallway"
+        text: "Go to the Library",
+        nextScene: "library"
       },
       {
-          text: "Pick up the brass key",
+
+          text: "Go to the Garden",
           action: function () {
             pickUpItem("brass key");
           },
-          nextScene: "hallway"
+          nextScene: "garden"
       }
     ]
   },
 
-  entrance: {
-    title: "Location: Entrance",
-    character: "Interviewee:Neighbor",
-    text: "well what I remember...",
+  study: {
+    title: "Location: The Study",
+    character: "Interviewee: none",
+    text: "There are books everywhere. Grandpa's desk is by the window. One drawer is open.",
     choices: [
       {
-        text: "Ask about the dog",
-        nextScene: "backyard"
+        text: "Go to the Library",
+        nextScene: "library"
       },
          {
-        text: "Ask about the neighbor",
-        nextScene: "hallway"
+        text: "Go to the Garden",
+        nextScene: "garden"
       }
     ]
   },
 
-  hallway: {
-    title: "The Hallway",
-    text: "The hallway is dark and silent.",
+  library: {
+    title: "The Library",
+    text: "Tall shelves rise to the ceiling. A torn note lies on the reading table. It says, 'Meet me at the cellar. Bring the key'",
     choices: [
       {
-        text: "backyard",
-        nextScene: "lockedDoor"
+        text: "Go to the Kitchen",
+        nextScene: "kitchen"
+      },
+      {
+        text: "Go to the Study",
+        nextScene: "study"
       }
     ]
   },
 
-   lockedDoor: {
-    title: "The Locked Door",
-    text: "The door handle doesn't move.",
+   garden: {
+    title: "The Garden",
+    character: "Interviewee: Sam",
+    text: "It is dark and cool outside. Sam is fixing the roses. He says, ' I saw Dave near the cellar door. He looked scared.'",
     choices: [
       {
-        text: "Try to open it",
+        text: "Follow the muddy footprints to the Kitchen",
+        nextScene: "kitchen"
+      },
+      {
+        text: "Go to the Study",
+        nextScene: "study"
+      }
+    ]
+  },
+
+   kitchen: {
+    title: "The Kitchen",
+    character: "Interviewee: Marta",
+    text: "It smells like soup. Marta is cooking, but she looks worried. There is a big door in the back.",
+    choices: [
+      {
+        text: "Try the cellar door",
         action: unlockDoor
       },
       {
-        text: "Go back",
-        nextScene: "backyard"
+        text: "Go to the Library",
+        nextScene: "library"
+      }
+    ]
+    
+  }
+}
+cellar: {
+    title: "The Cellar",
+    text: "It is dark and dusty. There are boxes on the floor. A metal box sits on a barrel.",
+    choices:[
+      {
+        text: "open the metal box",
+        action: function () {
+          pickUpItem("gold watch");
+        },
+        nextScene: "attic"
       }
     ]
   },
+  attic: {
+    title: "The Attic",
+    character: "Interviewee" Sam",
+    text: "Sam is standing by the window. It's time to decide who you think did it.",
+    choices: [
+      {
+        text: "Say sam did it"
+        action" accuseSam
+      },
+      {
+        text: "Say Marta did it"
+        nextScene: "wrongPerson"
+      },
+      {
+        text: "Say Dave did it"
+        nextScene: "wrongPerson"
+      }
+    ]
+  },
+  solution: {
+    title: " I Solved It",
+    text: "You show Sam the watch and the glove. He admits he owed money and planned to sell it. Grandpa forgives him,bur Sam has to pay it back. THE END.",
+  },
+  wrongPerson: {
+    title: "Wrong Person",
+    text: "You pick the wrong person. While everyone is distracted, Sam sneaks out with the watch. It's gone for good. THE END."
+  },
 
-   solution: {
-    title: "The solution",
-    text: "You solved the mystery!",
-    
+  noProof: {
+    title: "No Proof",
+    text: "You say Sam did it, but you have no proof. He shows you his empty pockets. The watch is still missing. THE END."
   }
 };
+  
+    
+
 
 // --------------------------------------------------
 // UPDATE SCENES
