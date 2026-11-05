@@ -107,9 +107,8 @@ const scenes = {
       }
     ]
     
-  }
-}
-cellar: {
+  },
+  cellar: {
     title: "The Cellar",
     text: "It is dark and dusty. There are boxes on the floor. A metal box sits on a barrel.",
     choices:[
@@ -124,19 +123,21 @@ cellar: {
   },
   attic: {
     title: "The Attic",
-    character: "Interviewee" Sam",
+    character: "Interviewee: Sam",
     text: "Sam is standing by the window. It's time to decide who you think did it.",
     choices: [
       {
-        text: "Say sam did it"
-        action" accuseSam
+        text: "Say Sam did it",
+        action: function () {
+          updateScene(inventory.includes("gold watch") ? "solution" : "noProof");
+        }
       },
       {
-        text: "Say Marta did it"
+        text: "Say Marta did it",
         nextScene: "wrongPerson"
       },
       {
-        text: "Say Dave did it"
+        text: "Say Dave did it",
         nextScene: "wrongPerson"
       }
     ]
