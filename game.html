@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Missing Watch</title>
+  <link rel="stylesheet" href="game.css">
+  <script src="script.js" defer></script>
+</head>
 
 </head>
-<body>
+<body style="background: linear-gradient(to left, #ffecd2, #a29490);">
     <header>
       <nav>
             <ul> 
@@ -22,39 +24,40 @@
         </nav>
     </header>
 
-    <main>
+   <main>
+
     <header>
-        <h1 id="scene-title">  </h1>
-        <h2 id="character-name">  </h2>
+      <h1 id="scene-title"></h1>
+      <h2 id="character-name"></h2>
     </header>
-    
-    <section>
-    <p id="scene-text">     </p>
 
+    <section>
+      <p id="scene-text"></p>
     </section>
 
     <section>
-        <div id="choices-container"> </div>
-    </section>   
-        
-    <section>
-        <p> Current HP:</p>
-        <ul>
-            <li id="health-display"> 100</li>
-        </ul>
-
-        <p> Inventory:</p>
-        <ul>
-            <li id="inventory-display"> </li>
-        </ul>
-
-        <p id="message-display"></p>
+      <div id="choices-container"></div>
     </section>
 
+    <section id="status">
+      <p>Current HP:</p>
+      <ul>
+        <li id="health-display">100</li>
+      </ul>
 
-    </main>
-    <footer>
+      <p>Inventory:</p>
+      <ul>
+        <li id="inventory-display"></li>
+      </ul>
 
-    </footer>
+      <p id="message-display"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Find the watch before midnight.</p>
+  </footer>
+
 </body>
 </html>

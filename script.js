@@ -1,4 +1,3 @@
-
 // --------------------------------------------------
 // SCENES
 // Read through the comments below to see what this section does
@@ -10,24 +9,21 @@
 // --------------------------------------------------
 
 // First, we create a variable for the current scene being displayed
-let currentScene = "prologe";
+let currentScene = "prologue";
 
 // Then, we create an object that stores the data for each scene,
 const scenes = {
-  // See "prologe" for the first example
+  // See "prologue" for the first example
   prologue: {
     title: "Prologue",
     image: "Sad face of grandma ",
-    text: "It’s Grandpa’s 80th birthday. The lights go out during dinner. When they come back on, his 100-year-old gold watch is gone. Three people were close enough to take it. You have until midnight to find out who.Marta, the cook. Been with the family 20 years. In and out of the kitchen all night.Sam, the gardener. Dropped off flowers for the party. Standing near the dessert table when the lights went out. Dave, the cousin. Showed up late. Sat closest to Grandpa. Short on money lately.",  
+    character: "Interviewee: none",
+    text: "It’s Grandpa’s 80th birthday. The lights go out during dinner. When they come back on, his 100-year-old gold watch is gone. Three people were close enough to take it. You have until midnight to find out who. Marta, the cook. Been with the family 20 years. In and out of the kitchen all night. Sam, the gardener. Dropped off flowers for the party. Standing near the dessert table when the lights went out. Dave, the cousin. Showed up late. Sat closest to Grandpa. Short on money lately.",
     // you can choose how many choices to include
     // each choice can have text, an action, and/or nextScene
     choices: [
       {
-        text: "Look in the desk drawer (-10 HP, you're nervous about snooping)",
-        action: function () {
-          updateHealth(-10);
-          pickUpItem("brass key");
-        },
+        text: "Start looking in the Study",
         nextScene: "study"
       },
       {
@@ -35,12 +31,8 @@ const scenes = {
         nextScene: "library"
       },
       {
-
-          text: "Go to the Garden",
-          action: function () {
-            pickUpItem("brass key");
-          },
-          nextScene: "garden"
+        text: "Go to the Garden",
+        nextScene: "garden"
       }
     ]
   },
@@ -51,10 +43,20 @@ const scenes = {
     text: "There are books everywhere. Grandpa's desk is by the window. One drawer is open.",
     choices: [
       {
+        text: "Look in the desk drawer (-10 HP, you're nervous about snooping)",
+        action: function () {
+          if (!inventory.includes("brass key")) {
+            updateHealth(-10);
+            pickUpItem("brass key");
+          }
+        },
+        nextScene: "study"
+      },
+      {
         text: "Go to the Library",
         nextScene: "library"
       },
-         {
+      {
         text: "Go to the Garden",
         nextScene: "garden"
       }
@@ -63,7 +65,8 @@ const scenes = {
 
   library: {
     title: "The Library",
-    text: "Tall shelves rise to the ceiling. A torn note lies on the reading table. It says, 'Meet me at the cellar. Bring the key'",
+    character: "Interviewee: none",
+    text: "Tall shelves rise to the ceiling. A torn note lies on the reading table. It says, 'Meet me at the cellar. Bring the key.'",
     choices: [
       {
         text: "Go to the Kitchen",
@@ -76,10 +79,10 @@ const scenes = {
     ]
   },
 
-   garden: {
+  garden: {
     title: "The Garden",
     character: "Interviewee: Sam",
-    text: "It is dark and cool outside. Sam is fixing the roses. He says, ' I saw Dave near the cellar door. He looked scared.'",
+    text: "It is dark and cool outside. Sam is fixing the roses. He says, 'I saw Dave near the cellar door. He looked scared.'",
     choices: [
       {
         text: "Follow the muddy footprints to the Kitchen",
@@ -92,7 +95,7 @@ const scenes = {
     ]
   },
 
-   kitchen: {
+  kitchen: {
     title: "The Kitchen",
     character: "Interviewee: Marta",
     text: "It smells like soup. Marta is cooking, but she looks worried. There is a big door in the back.",
@@ -106,14 +109,15 @@ const scenes = {
         nextScene: "library"
       }
     ]
-    
   },
+
   cellar: {
     title: "The Cellar",
+    character: "Interviewee: none",
     text: "It is dark and dusty. There are boxes on the floor. A metal box sits on a barrel.",
-    choices:[
+    choices: [
       {
-        text: "open the metal box",
+        text: "Open the metal box",
         action: function () {
           pickUpItem("gold watch");
         },
@@ -121,6 +125,7 @@ const scenes = {
       }
     ]
   },
+
   attic: {
     title: "The Attic",
     character: "Interviewee: Sam",
@@ -128,9 +133,7 @@ const scenes = {
     choices: [
       {
         text: "Say Sam did it",
-        action: function () {
-          updateScene(inventory.includes("gold watch") ? "solution" : "noProof");
-        }
+        action: accuseSam
       },
       {
         text: "Say Marta did it",
@@ -142,23 +145,28 @@ const scenes = {
       }
     ]
   },
+
   solution: {
-    title: " I Solved It",
-    text: "You show Sam the watch and the glove. He admits he owed money and planned to sell it. Grandpa forgives him,bur Sam has to pay it back. THE END.",
+    title: "I Solved It",
+    character: "Interviewee: none",
+    text: "You show Sam the watch and the glove. He admits he owed money and planned to sell it. Grandpa forgives him, but Sam has to pay it back. THE END.",
+    choices: []
   },
+
   wrongPerson: {
     title: "Wrong Person",
-    text: "You pick the wrong person. While everyone is distracted, Sam sneaks out with the watch. It's gone for good. THE END."
+    character: "Interviewee: none",
+    text: "You pick the wrong person. While everyone is distracted, Sam sneaks out with the watch. It's gone for good. THE END.",
+    choices: []
   },
 
   noProof: {
     title: "No Proof",
-    text: "You say Sam did it, but you have no proof. He shows you his empty pockets. The watch is still missing. THE END."
+    character: "Interviewee: none",
+    text: "You say Sam did it, but you have no proof. He shows you his empty pockets. The watch is still missing. THE END.",
+    choices: []
   }
 };
-  
-    
-
 
 // --------------------------------------------------
 // UPDATE SCENES
@@ -275,12 +283,20 @@ function pickUpItem(itemName) {
 // simply adjust the names below or you may need to expand upon this section
 // --------------------------------------------------
 
-// Create a function that checks if the inventory contains one item and if so shows the win condition scene.
+// Create a function that checks if the inventory contains one item and if so shows the cellar scene.
 function unlockDoor() {
   if (inventory.includes("brass key")) {
-    updateScene("solution");
+    updateScene("cellar");
   } else {
     messageDisplay.textContent = "The door is locked.";
   }
 }
 
+// Create a function that checks if the inventory contains the watch before accusing Sam.
+function accuseSam() {
+  if (inventory.includes("gold watch")) {
+    updateScene("solution");
+  } else {
+    updateScene("noProof");
+  }
+}
