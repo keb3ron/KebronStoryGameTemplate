@@ -2,8 +2,7 @@ const body = document.querySelector("body"),
   nav = document.querySelector("nav"),
   modeToggle = document.querySelector(".dark-light"),
   searchToggle = document.querySelector(".searchToggle"),
-  sidebarOpen = document.querySelector(".sidebarOpen"),
-  siderbarClose = document.querySelector(".siderbarClose");
+  sideMenu = document.getElementById("sideMenu");
 let getMode = localStorage.getItem("mode");
 if (getMode && getMode === "dark-mode") {
   body.classList.add("dark");
@@ -23,32 +22,34 @@ modeToggle.addEventListener("click", () => {
 searchToggle.addEventListener("click", () => {
   searchToggle.classList.toggle("active");
 });
-//   js code to toggle sidebar
-sidebarOpen.addEventListener("click", () => {
+// sidebar: Bootstrap opens and closes it, we hide the logo while it is open
+sideMenu.addEventListener("show.bs.offcanvas", () => {
   nav.classList.add("active");
 });
-body.addEventListener("click", e => {
-  let clickedElm = e.target;
-  if (!clickedElm.classList.contains("sidebarOpen") && !clickedElm.classList.contains("menu")) {
-    nav.classList.remove("active");
+sideMenu.addEventListener("hide.bs.offcanvas", () => {
+  nav.classList.remove("active");
+});
+// click outside the sidebar to close it, like before
+document.addEventListener("click", e => {
+  if (sideMenu.classList.contains("show") && !sideMenu.contains(e.target) && !e.target.classList.contains("sidebarOpen")) {
+    bootstrap.Offcanvas.getInstance(sideMenu).hide();
   }
 });
+
 const btns = document.querySelectorAll('.btn');
 const storeProducts = document.querySelectorAll('.store-product');
-// const search = document.getElementById(search);
-for (i = 0; i < btns.length; i++) {
+for (let i = 0; i < btns.length; i++) {
   btns[i].addEventListener('click', (e) => {
     e.preventDefault()
     const filter = e.target.dataset.filter;
-    console.log(filter);
     storeProducts.forEach((product) => {
       if (filter === 'all') {
-        product.style.display = 'block'
+        product.parentElement.style.display = ''
       } else {
         if (product.classList.contains(filter)) {
-          product.style.display = 'block'
+          product.parentElement.style.display = ''
         } else {
-          product.style.display = 'none'
+          product.parentElement.style.display = 'none'
         }
       }
     });
@@ -57,19 +58,16 @@ for (i = 0; i < btns.length; i++) {
 // SEARCH FILTER
 const search = document.getElementById("search");
 const productName = document.querySelectorAll(".product-details h2");
-// A BETTER WAY TO FILTER THROUGH THE PRODUCTS
 search.addEventListener("keyup", filterProducts);
 
 function filterProducts(e) {
   const text = e.target.value.toLowerCase();
-  // console.log(productName[0]);
   productName.forEach(function(product) {
     const item = product.firstChild.textContent;
-    if (item.toLowerCase()
-      .indexOf(text) != -1) {
-      product.parentElement.parentElement.style.display = "block"
+    if (item.toLowerCase().indexOf(text) != -1) {
+      product.parentElement.parentElement.parentElement.style.display = ""
     } else {
-      product.parentElement.parentElement.style.display = "none"
+      product.parentElement.parentElement.parentElement.style.display = "none"
     }
   })
 }
